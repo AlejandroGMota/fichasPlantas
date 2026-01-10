@@ -66,6 +66,7 @@ async function cargarTodasLasFichas() {
 
 /**
  * Carga fichas desde archivos JSON en la carpeta ./fichas/
+ * Implementa lazy loading: carga las primeras 4 de inmediato, el resto progresivamente
  */
 async function cargarFichasDesdeArchivos() {
     try {
@@ -79,8 +80,15 @@ async function cargarFichasDesdeArchivos() {
         const archivos = await responseIndex.json();
         const fichas = [];
 
-        // Cargar cada ficha listada en el índice
-        for (const archivo of archivos) {
+        // Número de fichas a cargar inicialmente (las visibles en pantalla)
+        const FICHAS_INICIALES = 4;
+
+        // Cargar las primeras fichas de inmediato (prioritarias)
+        const archivosPrioritarios = archivos.slice(0, FICHAS_INICIALES);
+        const archivosRestantes = archivos.slice(FICHAS_INICIALES);
+
+        // Cargar fichas prioritarias
+        for (const archivo of archivosPrioritarios) {
             try {
                 const response = await fetch(FICHAS_FOLDER + archivo);
                 if (response.ok) {
@@ -92,7 +100,39 @@ async function cargarFichasDesdeArchivos() {
             }
         }
 
-        console.log(`✅ Cargadas ${fichas.length} fichas desde archivos`);
+        console.log(`✅ Cargadas ${fichas.length} fichas iniciales`);
+
+        // Cargar el resto de fichas de forma diferida (sin bloquear la UI)
+        if (archivosRestantes.length > 0) {
+            // Usar requestIdleCallback si está disponible, sino setTimeout
+            const cargarRestantes = async () => {
+                for (const archivo of archivosRestantes) {
+                    try {
+                        const response = await fetch(FICHAS_FOLDER + archivo);
+                        if (response.ok) {
+                            const ficha = await response.json();
+                            fichas.push(ficha);
+
+                            // Actualizar el catálogo incrementalmente
+                            todasLasFichas.push(ficha);
+                            todasLasFichas.sort((a, b) => new Date(b.fechaCreacion) - new Date(a.fechaCreacion));
+                            aplicarFiltro();
+                        }
+                    } catch (error) {
+                        console.warn(`Error al cargar ficha ${archivo}:`, error);
+                    }
+                }
+                console.log(`✅ Todas las fichas cargadas (${fichas.length} total)`);
+            };
+
+            // Programar carga diferida
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(() => cargarRestantes());
+            } else {
+                setTimeout(() => cargarRestantes(), 100);
+            }
+        }
+
         return fichas;
     } catch (error) {
         console.warn('No se pudieron cargar fichas desde archivos:', error);
@@ -288,6 +328,44 @@ function actualizarEstadisticas() {
 // IMPRESIÓN Y GENERACIÓN DE PDF
 // ========================================
 
+// Variable para trackear si las librerías ya fueron cargadas
+let libreriasPDF_Cargadas = false;
+
+/**
+ * Carga un script de manera dinámica
+ * @param {string} src - URL del script
+ * @returns {Promise} - Promesa que se resuelve cuando el script se carga
+ */
+function cargarScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+}
+
+/**
+ * Carga las librerías necesarias para generar PDF
+ * Solo se cargan una vez, en el primer uso
+ */
+async function cargarLibreriasPDF() {
+    if (libreriasPDF_Cargadas) return;
+
+    try {
+        // Cargar jsPDF
+        await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+
+        // Cargar html2canvas
+        await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+
+        libreriasPDF_Cargadas = true;
+    } catch (error) {
+        throw new Error('Error al cargar las librerías de PDF');
+    }
+}
+
 /**
  * Genera un PDF con todas las fichas técnicas
  * Formato: 1 ficha por página en hoja carta (letter)
@@ -297,15 +375,22 @@ async function imprimirCatalogo() {
     // Mostrar indicador de carga
     const btnImprimir = document.getElementById('btnImprimirCatalogo');
     const textoOriginal = btnImprimir.textContent;
-    btnImprimir.textContent = '⏳ Generando PDF...';
+    btnImprimir.textContent = '⏳ Cargando librerías...';
     btnImprimir.disabled = true;
 
     try {
+        // Cargar librerías si no están cargadas
+        await cargarLibreriasPDF();
+
+        btnImprimir.textContent = '⏳ Generando PDF...';
+
         // Obtener todas las fichas técnicas del DOM
         const fichasTecnicas = document.querySelectorAll('.ficha-tecnica');
 
         if (fichasTecnicas.length === 0) {
             alert('No hay fichas para generar el PDF');
+            btnImprimir.textContent = textoOriginal;
+            btnImprimir.disabled = false;
             return;
         }
 
