@@ -1,0 +1,26 @@
+{
+  "id": "ficha-ejemplo-006",
+  "categoria": "Helechos",
+  "nombre": "Helecho de Boston",
+  "nombreCientifico": "Nephrolepis exaltata",
+  "descripcion": "Helecho de frondas arqueadas y elegantes. Excelente purificador de aire.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231B5E20' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='24' fill='white'%3EHelecho Boston%3C/text%3E%3C/svg%3E",
+  "precio": "180.00",
+  "cuidados": {
+    "agua": {
+      "cantidad": "Alta",
+      "frecuencia": "Cada 2-3 días"
+    },
+    "luz": "Sombra o luz indirecta",
+    "clima": "Fresco y húmedo (15-24°C)",
+    "facilidad": 3,
+    "ubicacion": "Interior",
+    "suelo": "Rico en turba y húmedo",
+    "tamano": "40-60 cm de altura",
+    "floracion": {
+      "tiene": false,
+      "temporada": ""
+    }
+  },
+  "fechaCreacion": "2026-01-10T12:35:00.000Z"
+}

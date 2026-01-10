@@ -1,0 +1,768 @@
+/* ========================================
+   VARIABLES Y COLORES POR CATEGORÍA
+   ======================================== */
+:root {
+    /* Colores por categoría */
+    --color-suculentas: #4CAF50;
+    --color-tropicales: #2196F3;
+    --color-aromaticas: #9C27B0;
+    --color-ornamentales: #E91E63;
+    --color-cactaceas: #FF9800;
+    --color-helechos: #1B5E20;
+
+    /* Colores generales */
+    --color-primary: #2E7D32;
+    --color-secondary: #689F38;
+    --color-danger: #D32F2F;
+    --color-text: #212121;
+    --color-text-light: #757575;
+    --color-bg: #FAFAFA;
+    --color-white: #FFFFFF;
+    --color-border: #E0E0E0;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+
+    /* Espaciado */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Tipografía */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+
+    /* Dimensiones de ficha imprimible (1/4 hoja carta) */
+    --ficha-width: 13.97cm;
+    --ficha-height: 10.79cm;
+}
+
+/* ========================================
+   RESET Y ESTILOS GENERALES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+}
+
+/* ========================================
+   HEADER Y NAVEGACIÓN
+   ======================================== */
+.main-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: var(--color-white);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.main-header h1 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.main-header nav {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.nav-link {
+    color: var(--color-white);
+    text-decoration: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+   ======================================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+}
+
+/* ========================================
+   FILTROS Y ESTADÍSTICAS
+   ======================================== */
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--color-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--color-shadow);
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.filter-select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: var(--font-size-base);
+}
+
+.stats {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* ========================================
+   GRID DE CATÁLOGO
+   ======================================== */
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.planta-card {
+    background: var(--color-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--color-shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.planta-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px var(--color-shadow);
+}
+
+.planta-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.planta-info {
+    padding: var(--spacing-lg);
+}
+
+.planta-precio {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.precio-label {
+    font-size: var(--font-size-sm);
+    font-weight: 400;
+    color: var(--color-text-light);
+}
+
+.btn-imprimir {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 6px;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: var(--spacing-md);
+}
+
+.btn-imprimir:hover {
+    background: var(--color-secondary);
+}
+
+/* ========================================
+   FICHA TÉCNICA IMPRIMIBLE
+   ======================================== */
+.ficha-tecnica {
+    width: var(--ficha-width);
+    height: var(--ficha-height);
+    background: var(--color-white);
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: var(--font-size-xs);
+    position: relative;
+    margin: var(--spacing-lg) auto;
+}
+
+/* Header de la ficha con color de categoría */
+.ficha-header {
+    padding: var(--spacing-sm);
+    color: var(--color-white);
+    text-align: center;
+}
+
+.ficha-header.categoria-Suculentas { background: var(--color-suculentas); }
+.ficha-header.categoria-Tropicales { background: var(--color-tropicales); }
+.ficha-header.categoria-Aromáticas { background: var(--color-aromaticas); }
+.ficha-header.categoria-Ornamentales { background: var(--color-ornamentales); }
+.ficha-header.categoria-Cactáceas { background: var(--color-cactaceas); }
+.ficha-header.categoria-Helechos { background: var(--color-helechos); }
+
+.ficha-categoria {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.ficha-nombre {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin-top: var(--spacing-xs);
+}
+
+/* Cuerpo de la ficha */
+.ficha-body {
+    padding: var(--spacing-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-sm);
+}
+
+.ficha-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.ficha-icon {
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+}
+
+.ficha-content {
+    flex: 1;
+}
+
+.ficha-label {
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+}
+
+.ficha-value {
+    color: var(--color-text-light);
+    font-size: var(--font-size-xs);
+}
+
+/* Estrellas de facilidad */
+.ficha-stars {
+    color: #FFB300;
+    font-size: var(--font-size-sm);
+}
+
+/* Footer de la ficha */
+.ficha-footer {
+    padding: var(--spacing-sm);
+    text-align: center;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-light);
+    font-style: italic;
+    border-top: 1px solid var(--color-border);
+}
+
+/* ========================================
+   ESTADO VACÍO
+   ======================================== */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.empty-state h2 {
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+}
+
+.empty-state p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: none;
+    border-radius: 6px;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background: var(--color-secondary);
+}
+
+.btn-secondary {
+    background: var(--color-border);
+    color: var(--color-text);
+}
+
+.btn-secondary:hover {
+    background: #BDBDBD;
+}
+
+.btn-danger {
+    background: var(--color-danger);
+    color: var(--color-white);
+}
+
+.btn-danger:hover {
+    background: #C62828;
+}
+
+.btn-block {
+    width: 100%;
+    display: block;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.print-modal-content {
+    max-width: 800px;
+}
+
+.close-modal {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    font-size: var(--font-size-2xl);
+    cursor: pointer;
+    color: var(--color-text-light);
+}
+
+.close-modal:hover {
+    color: var(--color-text);
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+/* ========================================
+   ADMINISTRACIÓN - LAYOUT
+   ======================================== */
+.admin-container {
+    max-width: 1600px;
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: var(--spacing-xl);
+}
+
+.form-panel,
+.preview-panel {
+    background: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.preview-panel {
+    position: sticky;
+    top: var(--spacing-lg);
+    align-self: start;
+}
+
+/* ========================================
+   FORMULARIO
+   ======================================== */
+.ficha-form h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
+}
+
+.form-section {
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: var(--font-size-base);
+    font-family: var(--font-family);
+}
+
+.form-group input[type="file"] {
+    width: 100%;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.rating-input {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.rating-input input[type="range"] {
+    flex: 1;
+}
+
+.rating-input span {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.imagen-preview {
+    margin-top: var(--spacing-md);
+    max-width: 100%;
+    height: auto;
+}
+
+.imagen-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.form-actions button {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* ========================================
+   PANEL DE PREVISUALIZACIÓN
+   ======================================== */
+.preview-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.preview-container {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-empty {
+    color: var(--color-text-light);
+    text-align: center;
+}
+
+/* ========================================
+   GESTIÓN
+   ======================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.stat-card {
+    background: var(--color-bg);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.stat-label {
+    display: block;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin-top: var(--spacing-xs);
+}
+
+.management-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* ========================================
+   LISTA DE FICHAS GUARDADAS
+   ======================================== */
+.fichas-guardadas {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    background: var(--color-white);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.lista-fichas {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.ficha-item-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.ficha-item-lista:hover {
+    background: var(--color-bg);
+}
+
+.ficha-item-info {
+    flex: 1;
+}
+
+.ficha-item-nombre {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.ficha-item-categoria {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+.ficha-item-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.btn-icon {
+    padding: var(--spacing-sm);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-lg);
+    transition: transform 0.2s;
+}
+
+.btn-icon:hover {
+    transform: scale(1.2);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.main-footer {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xl);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1200px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: var(--spacing-md);
+    }
+
+    .catalogo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+/* ========================================
+   ESTILOS DE IMPRESIÓN
+   ======================================== */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #printArea,
+    #printArea * {
+        visibility: visible;
+    }
+
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .ficha-tecnica {
+        width: var(--ficha-width);
+        height: var(--ficha-height);
+        page-break-after: always;
+        border: none;
+        box-shadow: none;
+        margin: 0;
+    }
+
+    @page {
+        size: 21.59cm 13.97cm landscape;
+        margin: 0;
+    }
+}
+
+/* ========================================
+   UTILIDADES
+   ======================================== */
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: var(--spacing-sm); }
+.mt-2 { margin-top: var(--spacing-md); }
+.mt-3 { margin-top: var(--spacing-lg); }
+.mb-1 { margin-bottom: var(--spacing-sm); }
+.mb-2 { margin-bottom: var(--spacing-md); }
+.mb-3 { margin-bottom: var(--spacing-lg); }
+
+.hidden {
+    display: none !important;
+}

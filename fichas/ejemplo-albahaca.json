@@ -1,0 +1,26 @@
+{
+  "id": "ficha-ejemplo-003",
+  "categoria": "Aromáticas",
+  "nombre": "Albahaca",
+  "nombreCientifico": "Ocimum basilicum",
+  "descripcion": "Hierba aromática muy popular en la cocina mediterránea. Fácil de cultivar en casa.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%239C27B0' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='24' fill='white'%3EAlbahaca%3C/text%3E%3C/svg%3E",
+  "precio": "80.00",
+  "cuidados": {
+    "agua": {
+      "cantidad": "Media",
+      "frecuencia": "Diario o cada 2 días"
+    },
+    "luz": "Sol directo 6-8 horas",
+    "clima": "Cálido (20-30°C)",
+    "facilidad": 4,
+    "ubicacion": "Interior/Exterior",
+    "suelo": "Bien drenado y fértil",
+    "tamano": "30-60 cm de altura",
+    "floracion": {
+      "tiene": true,
+      "temporada": "Verano"
+    }
+  },
+  "fechaCreacion": "2026-01-10T12:20:00.000Z"
+}

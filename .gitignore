@@ -1,0 +1,19 @@
+# Fichas generadas (opcional: descomenta si no quieres versionar las fichas)
+# fichas/*.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

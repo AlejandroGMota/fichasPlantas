@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Plantas</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1>🌿 Catálogo de Plantas</h1>
+        <nav>
+            <a href="index.html" class="nav-link active">Catálogo</a>
+            <a href="crear-fichas.html" class="nav-link">Administrar Fichas</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="filter-section">
+            <div class="filter-container">
+                <label for="categoryFilter">Filtrar por categoría:</label>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="todas">Todas las categorías</option>
+                    <option value="Suculentas">Suculentas</option>
+                    <option value="Tropicales">Tropicales</option>
+                    <option value="Aromáticas">Aromáticas</option>
+                    <option value="Ornamentales">Ornamentales</option>
+                    <option value="Cactáceas">Cactáceas</option>
+                    <option value="Helechos">Helechos</option>
+                </select>
+            </div>
+            <div class="stats">
+                <span id="totalPlantas">0 plantas</span>
+            </div>
+        </section>
+
+        <section id="catalogoContainer" class="catalogo-grid">
+            <!-- Las fichas se generarán dinámicamente aquí -->
+        </section>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">🌱</div>
+            <h2>No hay plantas en el catálogo</h2>
+            <p>Comienza agregando fichas desde el panel de administración</p>
+            <a href="crear-fichas.html" class="btn-primary">Crear Primera Ficha</a>
+        </div>
+    </main>
+
+    <!-- Modal para imprimir ficha individual -->
+    <div id="printModal" class="modal">
+        <div class="modal-content print-modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="printArea"></div>
+            <div class="modal-actions">
+                <button id="btnPrint" class="btn-primary">Imprimir Ficha</button>
+                <button id="btnCancelPrint" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Catálogo de Plantas - Sistema de Fichas Técnicas</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>

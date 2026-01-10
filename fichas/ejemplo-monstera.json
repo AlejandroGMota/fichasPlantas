@@ -1,0 +1,26 @@
+{
+  "id": "ficha-ejemplo-002",
+  "categoria": "Tropicales",
+  "nombre": "Monstera Deliciosa",
+  "nombreCientifico": "Monstera deliciosa",
+  "descripcion": "Planta tropical de hojas grandes y perforadas. Ideal para interiores luminosos.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%232196F3' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='24' fill='white'%3EMonstera Deliciosa%3C/text%3E%3C/svg%3E",
+  "precio": "350.00",
+  "cuidados": {
+    "agua": {
+      "cantidad": "Media",
+      "frecuencia": "Cada 5-7 días"
+    },
+    "luz": "Luz indirecta brillante",
+    "clima": "Templado húmedo (18-25°C)",
+    "facilidad": 4,
+    "ubicacion": "Interior",
+    "suelo": "Rico en materia orgánica",
+    "tamano": "2-3 metros de altura",
+    "floracion": {
+      "tiene": true,
+      "temporada": "Verano (raro en interior)"
+    }
+  },
+  "fechaCreacion": "2026-01-10T12:15:00.000Z"
+}

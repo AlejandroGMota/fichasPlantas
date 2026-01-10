@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Fichas - Catálogo de Plantas</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1>🌿 Administrar Fichas de Plantas</h1>
+        <nav>
+            <a href="index.html" class="nav-link">Catálogo</a>
+            <a href="crear-fichas.html" class="nav-link active">Administrar Fichas</a>
+        </nav>
+    </header>
+
+    <main class="container admin-container">
+        <div class="admin-layout">
+            <!-- Panel izquierdo: Formulario -->
+            <section class="form-panel">
+                <h2>Crear Nueva Ficha</h2>
+
+                <form id="fichaForm" class="ficha-form">
+                    <!-- Información básica -->
+                    <div class="form-section">
+                        <h3>Información Básica</h3>
+
+                        <div class="form-group">
+                            <label for="categoria">Categoría *</label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="">Seleccione una categoría</option>
+                                <option value="Suculentas">Suculentas</option>
+                                <option value="Tropicales">Tropicales</option>
+                                <option value="Aromáticas">Aromáticas</option>
+                                <option value="Ornamentales">Ornamentales</option>
+                                <option value="Cactáceas">Cactáceas</option>
+                                <option value="Helechos">Helechos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nombre">Nombre Común *</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Ej: Echeveria Elegans">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nombreCientifico">Nombre Científico</label>
+                            <input type="text" id="nombreCientifico" name="nombreCientifico" placeholder="Ej: Echeveria elegans">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" name="descripcion" rows="3" placeholder="Breve descripción de la planta"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="precio">Precio (MXN) *</label>
+                            <input type="number" id="precio" name="precio" step="0.01" min="0" required placeholder="150.00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="imagen">Imagen de la Planta *</label>
+                            <input type="file" id="imagen" name="imagen" accept="image/*" required>
+                            <div id="imagenPreview" class="imagen-preview"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cuidados -->
+                    <div class="form-section">
+                        <h3>Cuidados</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="aguaCantidad">Cantidad de Agua *</label>
+                                <select id="aguaCantidad" name="aguaCantidad" required>
+                                    <option value="">Seleccione</option>
+                                    <option value="Baja">Baja</option>
+                                    <option value="Media">Media</option>
+                                    <option value="Alta">Alta</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="aguaFrecuencia">Frecuencia de Riego *</label>
+                                <input type="text" id="aguaFrecuencia" name="aguaFrecuencia" required placeholder="Ej: Cada 15-20 días">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="luz">Luz *</label>
+                            <input type="text" id="luz" name="luz" required placeholder="Ej: Sol directo o semisombra">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clima">Clima Ideal *</label>
+                            <input type="text" id="clima" name="clima" required placeholder="Ej: Cálido y seco">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facilidad">Facilidad de Cuidado (1-5) *</label>
+                            <div class="rating-input">
+                                <input type="range" id="facilidad" name="facilidad" min="1" max="5" value="3" required>
+                                <span id="facilidadValue">3</span> / 5
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ubicacion">Ubicación *</label>
+                            <select id="ubicacion" name="ubicacion" required>
+                                <option value="">Seleccione</option>
+                                <option value="Interior">Interior</option>
+                                <option value="Exterior">Exterior</option>
+                                <option value="Interior/Exterior">Interior/Exterior</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="suelo">Tipo de Suelo *</label>
+                            <input type="text" id="suelo" name="suelo" required placeholder="Ej: Cactáceas con drenaje">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tamano">Tamaño Promedio *</label>
+                            <input type="text" id="tamano" name="tamano" required placeholder="Ej: 15-20 cm">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="floracionTiene" name="floracionTiene">
+                                    ¿Da flor?
+                                </label>
+                            </div>
+
+                            <div class="form-group" id="floracionTemporadaGroup" style="display: none;">
+                                <label for="floracionTemporada">Temporada de Floración</label>
+                                <input type="text" id="floracionTemporada" name="floracionTemporada" placeholder="Ej: Primavera">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campos específicos por categoría -->
+                    <div id="camposEspecificos" class="form-section" style="display: none;">
+                        <h3>Información Específica</h3>
+                        <div id="camposEspecificosContent"></div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Guardar Ficha</button>
+                        <button type="button" id="btnPreview" class="btn-secondary">Previsualizar</button>
+                        <button type="reset" class="btn-secondary">Limpiar Formulario</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Panel derecho: Previsualización y gestión -->
+            <aside class="preview-panel">
+                <div class="preview-section">
+                    <h3>Previsualización de Ficha</h3>
+                    <div id="previewContainer" class="preview-container">
+                        <p class="preview-empty">Completa el formulario para ver la previsualización</p>
+                    </div>
+                </div>
+
+                <div class="management-section">
+                    <h3>Gestión de Fichas</h3>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number" id="totalFichas">0</span>
+                            <span class="stat-label">Fichas Guardadas</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="totalCategorias">0</span>
+                            <span class="stat-label">Categorías</span>
+                        </div>
+                    </div>
+
+                    <div class="management-actions">
+                        <button id="btnDescargar" class="btn-primary btn-block">
+                            📥 Descargar Todas las Fichas
+                        </button>
+                        <button id="btnVerFichas" class="btn-secondary btn-block">
+                            👁️ Ver Fichas Guardadas
+                        </button>
+                        <button id="btnLimpiarTodo" class="btn-danger btn-block">
+                            🗑️ Limpiar Todo LocalStorage
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Sección de fichas guardadas -->
+        <section id="fichasGuardadas" class="fichas-guardadas" style="display: none;">
+            <h2>Fichas Guardadas en LocalStorage</h2>
+            <div id="listaFichas" class="lista-fichas"></div>
+        </section>
+    </main>
+
+    <!-- Modal de confirmación -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3 id="confirmTitle">Confirmar acción</h3>
+            <p id="confirmMessage"></p>
+            <div class="modal-actions">
+                <button id="btnConfirm" class="btn-danger">Confirmar</button>
+                <button id="btnCancelConfirm" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Catálogo de Plantas - Sistema de Fichas Técnicas</p>
+    </footer>
+
+    <script src="crear-fichas.js"></script>
+</body>
+</html>
