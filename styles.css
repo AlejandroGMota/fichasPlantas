@@ -38,8 +38,9 @@
     --font-size-2xl: 1.5rem;
 
     /* Dimensiones de ficha imprimible (1/4 hoja carta) */
-    --ficha-width: 13.97cm;
+    --ficha-width: 11 cm;
     --ficha-height: 10.79cm;
+
 }
 
 /* ========================================
@@ -713,12 +714,27 @@ body {
     .modal-actions {
         flex-direction: column;
     }
+
+    /* Ajustar ficha para pantallas pequeñas */
+    .ficha-tecnica {
+        transform: scale(0.85);
+        transform-origin: top center;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Escalar más en pantallas muy pequeñas */
+    .ficha-tecnica {
+        transform: scale(0.65);
+        transform-origin: top center;
+    }
 }
 
 /* ========================================
    ESTILOS DE IMPRESIÓN
    ======================================== */
 @media print {
+    /* Ocultar todo excepto el área de impresión */
     body * {
         visibility: hidden;
     }
@@ -728,24 +744,52 @@ body {
         visibility: visible;
     }
 
+    /* Posicionar el área de impresión */
     #printArea {
         position: absolute;
         left: 0;
         top: 0;
+        width: 100%;
     }
 
+    /* Asegurar que la ficha mantenga sus dimensiones exactas */
     .ficha-tecnica {
-        width: var(--ficha-width);
-        height: var(--ficha-height);
+        width: var(--ficha-width) !important;
+        height: var(--ficha-height) !important;
         page-break-after: always;
-        border: none;
-        box-shadow: none;
+        page-break-inside: avoid;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        position: relative;
+        display: block;
+        transform: none !important;
+        border-radius: 0 !important;
+    }
+
+    /* Configurar página de impresión para 1/4 de hoja carta en landscape */
+    @page {
+        size: 13.97cm 10.79cm;
         margin: 0;
     }
 
-    @page {
-        size: 21.59cm 13.97cm landscape;
-        margin: 0;
+    /* Ocultar modal y botones durante la impresión */
+    .modal,
+    .modal-actions,
+    .close-modal {
+        display: none !important;
+    }
+
+    /* Asegurar que los colores se impriman */
+    .ficha-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Asegurar visibilidad de iconos */
+    .ficha-icon {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 }
 
