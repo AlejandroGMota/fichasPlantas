@@ -731,53 +731,120 @@ body {
 }
 
 /* ========================================
+   SECCIÓN DE IMPRIMIR
+   ======================================== */
+.imprimir-section {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    margin-top: var(--spacing-xl);
+    background: var(--color-white);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.btn-imprimir-catalogo {
+    width: 100%;
+    max-width: 500px;
+    padding: var(--spacing-lg);
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 8px;
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+.btn-imprimir-catalogo:hover {
+    background: var(--color-secondary);
+}
+
+.imprimir-instrucciones {
+    margin-top: var(--spacing-md);
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+}
+
+/* ========================================
    ESTILOS DE IMPRESIÓN
    ======================================== */
 @media print {
-    /* Ocultar todo excepto el área de impresión */
+    /* Ocultar todo excepto las fichas técnicas */
     body * {
         visibility: hidden;
     }
 
-    #printArea,
-    #printArea * {
+    /* Ocultar header, navegación, filtros, botones, footer */
+    .main-header,
+    .filter-section,
+    .imprimir-section,
+    .main-footer {
+        display: none !important;
+    }
+
+    /* Mostrar solo el contenedor de catálogo */
+    .container,
+    #catalogoContainer,
+    #catalogoContainer * {
         visibility: visible;
     }
 
-    /* Posicionar el área de impresión */
-    #printArea {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+    .container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
     }
 
-    /* Asegurar que la ficha mantenga sus dimensiones exactas */
+    #catalogoContainer {
+        display: block;
+    }
+
+    /* Ocultar foto y precio de cada planta-card */
+    .planta-image,
+    .planta-precio {
+        display: none !important;
+    }
+
+    /* Configurar planta-card para impresión */
+    .planta-card {
+        page-break-after: always;
+        page-break-inside: avoid;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .planta-info {
+        padding: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Configurar ficha técnica para página completa */
     .ficha-tecnica {
         width: var(--ficha-width) !important;
         height: var(--ficha-height) !important;
-        page-break-after: always;
-        page-break-inside: avoid;
-        border: none !important;
+        margin: 0 auto !important;
+        border: 2px solid var(--color-border) !important;
+        border-radius: 8px !important;
         box-shadow: none !important;
-        margin: 0 !important;
-        position: relative;
-        display: block;
         transform: none !important;
-        border-radius: 0 !important;
+        display: block;
     }
 
-    /* Configurar página de impresión para 1/4 de hoja carta en landscape */
+    /* Configurar página de impresión estándar */
     @page {
-        size: 13.97cm 10.79cm;
-        margin: 0;
-    }
-
-    /* Ocultar modal y botones durante la impresión */
-    .modal,
-    .modal-actions,
-    .close-modal {
-        display: none !important;
+        size: letter portrait;
+        margin: 1cm;
     }
 
     /* Asegurar que los colores se impriman */

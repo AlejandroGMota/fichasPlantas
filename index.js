@@ -18,11 +18,8 @@ const catalogoContainer = document.getElementById('catalogoContainer');
 const emptyState = document.getElementById('emptyState');
 const categoryFilter = document.getElementById('categoryFilter');
 const totalPlantas = document.getElementById('totalPlantas');
-const printModal = document.getElementById('printModal');
-const printArea = document.getElementById('printArea');
-const btnPrint = document.getElementById('btnPrint');
-const btnCancelPrint = document.getElementById('btnCancelPrint');
-const closeModal = document.querySelector('.close-modal');
+const imprimirSection = document.getElementById('imprimirSection');
+const btnImprimirCatalogo = document.getElementById('btnImprimirCatalogo');
 
 // ========================================
 // INICIALIZACIÓN
@@ -151,22 +148,16 @@ function renderizarCatalogo() {
     if (fichasFiltradas.length === 0) {
         catalogoContainer.innerHTML = '';
         emptyState.style.display = 'block';
+        imprimirSection.style.display = 'none';
         return;
     }
 
-    // Ocultar estado vacío
+    // Ocultar estado vacío y mostrar botón de imprimir
     emptyState.style.display = 'none';
+    imprimirSection.style.display = 'block';
 
     // Renderizar fichas
     catalogoContainer.innerHTML = fichasFiltradas.map(ficha => crearTarjetaPlanta(ficha)).join('');
-
-    // Agregar event listeners a los botones de imprimir
-    document.querySelectorAll('.btn-imprimir').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const fichaId = btn.dataset.fichaId;
-            mostrarModalImpresion(fichaId);
-        });
-    });
 }
 
 /**
@@ -182,9 +173,6 @@ function crearTarjetaPlanta(ficha) {
                     $${parseFloat(ficha.precio).toFixed(2)}
                 </div>
                 ${generarFichaTecnicaHTML(ficha)}
-                <button class="btn-imprimir" data-ficha-id="${ficha.id}">
-                    🖨️ Imprimir Ficha
-                </button>
             </div>
         </div>
     `;
@@ -297,36 +285,95 @@ function actualizarEstadisticas() {
 }
 
 // ========================================
-// IMPRESIÓN
+// IMPRESIÓN Y GENERACIÓN DE PDF
 // ========================================
 
 /**
- * Muestra el modal de impresión con la ficha seleccionada
+ * Genera un PDF con todas las fichas técnicas
+ * Formato: 1 ficha por página en hoja carta (letter)
+ * Para imprimir: configurar impresora a 4 páginas por hoja = 4 fichas por hoja
  */
-function mostrarModalImpresion(fichaId) {
-    const ficha = todasLasFichas.find(f => f.id === fichaId);
-    if (!ficha) return;
+async function imprimirCatalogo() {
+    // Mostrar indicador de carga
+    const btnImprimir = document.getElementById('btnImprimirCatalogo');
+    const textoOriginal = btnImprimir.textContent;
+    btnImprimir.textContent = '⏳ Generando PDF...';
+    btnImprimir.disabled = true;
 
-    // Generar la ficha técnica en el área de impresión
-    printArea.innerHTML = generarFichaTecnicaHTML(ficha);
+    try {
+        // Obtener todas las fichas técnicas del DOM
+        const fichasTecnicas = document.querySelectorAll('.ficha-tecnica');
 
-    // Mostrar modal
-    printModal.classList.add('active');
-}
+        if (fichasTecnicas.length === 0) {
+            alert('No hay fichas para generar el PDF');
+            return;
+        }
 
-/**
- * Cierra el modal de impresión
- */
-function cerrarModalImpresion() {
-    printModal.classList.remove('active');
-    printArea.innerHTML = '';
-}
+        // Crear instancia de jsPDF
+        const { jsPDF } = window.jspdf;
 
-/**
- * Ejecuta la impresión de la ficha
- */
-function imprimirFicha() {
-    window.print();
+        // Hoja carta (letter): 8.5 x 11 pulgadas = 215.9mm x 279.4mm
+        const pdf = new jsPDF({
+            orientation: 'portrait',
+            unit: 'mm',
+            format: 'letter'
+        });
+
+        // Procesar cada ficha
+        for (let i = 0; i < fichasTecnicas.length; i++) {
+            const ficha = fichasTecnicas[i];
+
+            // Actualizar progreso
+            btnImprimir.textContent = `⏳ Procesando ${i + 1}/${fichasTecnicas.length}...`;
+
+            // Capturar la ficha como imagen usando html2canvas
+            const canvas = await html2canvas(ficha, {
+                scale: 3, // Mayor calidad para que se vea bien
+                backgroundColor: '#ffffff',
+                logging: false,
+                width: ficha.offsetWidth,
+                height: ficha.offsetHeight
+            });
+
+            // Convertir canvas a imagen
+            const imgData = canvas.toDataURL('image/png');
+
+            // Agregar nueva página si no es la primera
+            if (i > 0) {
+                pdf.addPage();
+            }
+
+            // Dimensiones de la ficha original (aprox 11cm x 10.79cm)
+            const fichaWidth = 110; // mm
+            const fichaHeight = 107.9; // mm
+
+            // Calcular posición para centrar la ficha en la página
+            const pageWidth = 215.9;
+            const pageHeight = 279.4;
+            const x = (pageWidth - fichaWidth) / 2;
+            const y = (pageHeight - fichaHeight) / 2;
+
+            // Agregar la ficha centrada en la página
+            pdf.addImage(imgData, 'PNG', x, y, fichaWidth, fichaHeight);
+        }
+
+        // Descargar el PDF
+        const fecha = new Date().toISOString().split('T')[0];
+        pdf.save(`Catalogo-Plantas-${fecha}.pdf`);
+
+        // Mensaje de éxito
+        btnImprimir.textContent = '✅ PDF generado';
+        setTimeout(() => {
+            btnImprimir.textContent = textoOriginal;
+            btnImprimir.disabled = false;
+        }, 2000);
+
+    } catch (error) {
+        console.error('Error al generar PDF:', error);
+        alert('Error al generar el PDF. Por favor, intenta nuevamente.');
+        btnImprimir.textContent = textoOriginal;
+        btnImprimir.disabled = false;
+    }
 }
 
 // ========================================
@@ -343,24 +390,8 @@ function inicializarEventos() {
         aplicarFiltro();
     });
 
-    // Modal de impresión
-    btnPrint.addEventListener('click', imprimirFicha);
-    btnCancelPrint.addEventListener('click', cerrarModalImpresion);
-    closeModal.addEventListener('click', cerrarModalImpresion);
-
-    // Cerrar modal al hacer click fuera de él
-    printModal.addEventListener('click', (e) => {
-        if (e.target === printModal) {
-            cerrarModalImpresion();
-        }
-    });
-
-    // Cerrar modal con tecla ESC
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && printModal.classList.contains('active')) {
-            cerrarModalImpresion();
-        }
-    });
+    // Botón de imprimir catálogo completo
+    btnImprimirCatalogo.addEventListener('click', imprimirCatalogo);
 }
 
 // ========================================
