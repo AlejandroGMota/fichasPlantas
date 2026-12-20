@@ -113,8 +113,12 @@ async function cargarFichasDesdeArchivos() {
                             const ficha = await response.json();
                             fichas.push(ficha);
 
-                            // Actualizar el catálogo incrementalmente
-                            todasLasFichas.push(ficha);
+                            // Actualizar el catálogo incrementalmente. Si la misma ficha ya
+                            // venía de LocalStorage (se creó aquí y luego se descargó a
+                            // ./fichas/), el archivo la reemplaza en vez de duplicarla.
+                            const i = todasLasFichas.findIndex(f => f.id === ficha.id);
+                            if (i >= 0) todasLasFichas[i] = ficha;
+                            else todasLasFichas.push(ficha);
                             todasLasFichas.sort((a, b) => new Date(b.fechaCreacion) - new Date(a.fechaCreacion));
                             aplicarFiltro();
                         }
